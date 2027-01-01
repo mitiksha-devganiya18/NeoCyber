@@ -1,0 +1,1592 @@
+
+/* =========================================================
+   AVIORA TRAVELS - REGISTER PAGE
+   MATCHED TO VIDEO REFERENCE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.register-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #eef7fb;
+    color: #172f42;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 58px;
+
+    padding: 0 3%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+
+    z-index: 9999;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+}
+
+.logo h2 {
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #071b4d;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #168ee8;
+
+    font-family: "Great Vibes", cursive;
+
+    font-size: 24px;
+
+    margin-left: 2px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.nav-bar ul {
+    display: flex;
+    align-items: center;
+
+    list-style: none;
+
+    gap: 15px;
+
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.nav-bar ul li {
+    white-space: nowrap;
+}
+
+.nav-bar ul li a {
+    text-decoration: none;
+
+    color: #222;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav-bar ul li a:hover {
+    color: #168ee8;
+}
+
+
+/* =========================================================
+   RIGHT BUTTONS
+   ========================================================= */
+
+.buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+
+/* Theme */
+
+.theme-btn {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    border: 1px solid #d9dfe5;
+
+    background: #ffffff;
+
+    color: #172f42;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.25s ease;
+}
+
+.theme-btn:hover {
+    transform: rotate(15deg) scale(1.08);
+}
+
+
+/* Login */
+
+.login {
+    height: 32px;
+
+    padding: 0 12px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: #0b1f3a;
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.login:hover {
+    background: #168ee8;
+
+    transform: translateY(-1px);
+}
+
+.login-icon {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   MAIN REGISTER AREA
+   ========================================================= */
+
+.register-main {
+    width: 100%;
+
+    display: flex;
+
+    padding-top: 58px;
+
+    background: #eef7fb;
+}
+
+
+/* =========================================================
+   LEFT VIDEO SECTION
+   ========================================================= */
+
+.register-video-section {
+    position: relative;
+
+    width: 50%;
+    height: calc(100vh - 58px);
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    border-radius: 0 0 20px 0;
+
+    flex-shrink: 0;
+}
+
+
+/* Video */
+
+.register-video {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   VIDEO OVERLAY
+   ========================================================= */
+
+.register-video-section::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 38, 68, 0.88) 0%,
+            rgba(0, 55, 88, 0.66) 50%,
+            rgba(0, 83, 120, 0.35) 100%
+        );
+}
+
+
+/* =========================================================
+   VIDEO CONTENT
+   ========================================================= */
+
+.video-content {
+    position: absolute;
+
+    z-index: 2;
+
+    left: 8%;
+    top: 50%;
+
+    width: 75%;
+
+    transform: translateY(-50%);
+
+    color: #ffffff;
+}
+
+
+/* Small logo */
+
+.video-logo {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.video-logo svg {
+    font-size: 21px;
+}
+
+
+/* Main heading */
+
+.video-content h1 {
+    font-size: clamp(36px, 4vw, 58px);
+
+    line-height: 1.08;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+
+    letter-spacing: -1px;
+}
+
+
+/* Paragraph */
+
+.video-content p {
+    max-width: 390px;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    color: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================================
+   REGISTER RIGHT SECTION
+   ========================================================= */
+
+.register-section {
+    width: 50%;
+
+    min-height: calc(100vh - 58px);
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 13px 30px 35px;
+
+    background: #eef7fb;
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+   ========================================================= */
+
+.register-card {
+    width: 100%;
+
+    max-width: 540px;
+
+    margin-top: 0;
+
+    padding:28px 32px;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 8px 25px rgba(20, 80, 110, 0.13);
+
+    border: 1px solid rgba(200, 220, 230, 0.45);
+}
+
+
+/* =========================================================
+   REGISTER LOGO
+   ========================================================= */
+
+.register-logo {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    color: #078fc7;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.register-logo svg {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   REGISTER HEADING
+   ========================================================= */
+
+.register-card h2 {
+    text-align: center;
+
+    color: #173c55;
+
+    font-size: 30px;
+
+    line-height: 1.2;
+
+    margin: 5px 0;
+}
+
+.register-subtitle {
+    text-align: center;
+
+    color: #8a9aa3;
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.register-card form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   FIRST + LAST NAME
+   ========================================================= */
+
+.name-row {
+    width: 100%;
+
+    display: flex;
+
+    gap: 9px;
+}
+
+.name-row .field {
+    width: 50%;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.register-card form label {
+    display: block;
+
+    color: #29485b;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-top: 11px;
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   INPUT BOX
+   ========================================================= */
+
+.register-input-box {
+    width: 100%;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    border: 1px solid #d6e3e9;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    transition: 0.2s ease;
+}
+
+.register-input-box:hover {
+    border-color: #b6d5e3;
+}
+
+.register-input-box:focus-within {
+    border-color: #079bd4;
+
+    box-shadow:
+        0 0 0 2px rgba(7, 155, 212, 0.08);
+}
+
+
+/* =========================================================
+   INPUT ICON
+   ========================================================= */
+
+.register-icon {
+    color: #078fc7;
+
+    font-size: 9px;
+
+    margin-left: 7px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   INPUT / SELECT
+   ========================================================= */
+
+.register-input-box input,
+.register-input-box select {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 0 10px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 13px;
+
+    color: #304a5b;
+}
+
+.register-input-box input::placeholder {
+    color: #a3b0b7;
+
+    font-size: 13px;
+}
+
+.register-input-box select {
+    cursor: pointer;
+
+    color: #70818b;
+}
+
+.register-input-box select option {
+    color: #304a5b;
+}
+
+
+/* =========================================================
+   PASSWORD EYE
+   ========================================================= */
+
+.password-eye {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 11px;
+
+    color: #718894;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+.password-eye:hover {
+    color: #078fc7;
+}
+
+
+/* =========================================================
+   TERMS
+   ========================================================= */
+
+.terms-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 13px;
+}
+
+.register-card form .terms-box label {
+    margin: 0;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    color: #657984;
+
+    cursor: pointer;
+}
+
+.terms-box input {
+    width: 14px;
+    height: 14px;
+
+    margin: 0;
+
+    accent-color: #078fc7;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+   ========================================================= */
+
+.register-btn {
+    width: 100%;
+
+    height: 44px;
+
+    margin-top: 14px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087db7,
+            #12a6dc
+        );
+
+    color: #ffffff;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+    box-shadow:
+        0 5px 12px rgba(8, 125, 183, 0.18);
+}
+
+.register-btn:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 16px rgba(8, 125, 183, 0.25);
+}
+
+
+/* =========================================================
+   LOGIN TEXT
+   ========================================================= */
+
+.login-text {
+    text-align: center;
+
+    color: #8a989f;
+
+    font-size: 13px;
+
+    margin: 8px 0 0;
+    margin-top: 13px;
+}
+
+.login-text a {
+    color: #078bc4;
+
+    font-weight: 600;
+    font-size: 13px;
+
+    text-decoration: none;
+
+    margin-left: 3px;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   REVIEWS SECTION
+   ========================================================= */
+
+.reviews-section {
+    width: 100%;
+
+    padding: 65px 6%;
+
+    background: #eef7fb;
+
+    text-align: center;
+}
+
+
+/* Heading */
+
+.reviews-heading {
+    margin-bottom: 35px;
+}
+
+.reviews-small-title {
+    display: block;
+
+    color: #078fc7;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.reviews-heading h2 {
+    margin: 0;
+
+    color: #173c55;
+
+    font-size: 28px;
+
+    font-weight: 700;
+}
+
+.reviews-heading p {
+    margin: 9px auto 0;
+
+    max-width: 550px;
+
+    line-height: 1.5;
+
+    color: #71828d;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   REVIEW CARDS
+   ========================================================= */
+
+.reviews-container {
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    text-align: left;
+}
+
+.review-card {
+    min-height: 180px;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border-radius: 10px;
+
+    border: 1px solid #dceaf0;
+
+    box-shadow:
+        0 7px 20px rgba(20, 80, 110, 0.10);
+
+    transition: 0.25s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(20, 80, 110, 0.15);
+}
+
+
+/* Stars */
+
+.review-stars {
+    color: #f5b301;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Message */
+
+.review-message {
+    color: #536b78;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+    min-height: 65px;
+
+    margin: 0 0 15px;
+}
+
+
+/* User */
+
+.review-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    border-top: 1px solid #e3edf1;
+
+    padding-top: 12px;
+
+    margin-top: auto;
+}
+
+
+/* Avatar */
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087db7,
+            #12a6dc
+        );
+
+    color: #ffffff;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+/* User name */
+
+.review-user h4 {
+    margin: 0;
+
+    color: #173c55;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+.review-user span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #8a9aa3;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-bar {
+        padding: 0 2%;
+    }
+
+    .nav-bar ul {
+        gap: 9px;
+
+        margin-right: 10px;
+    }
+
+    .nav-bar ul li a {
+        font-size: 9px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .logo span {
+        font-size: 21px;
+    }
+
+    .register-section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .register-card {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .video-content h1 {
+        font-size: 42px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .nav-bar {
+        height: 55px;
+    }
+
+    .nav-bar ul {
+        display: none;
+    }
+
+    .buttons {
+        margin-left: auto;
+    }
+
+    .register-main {
+        padding-top: 55px;
+    }
+
+    .register-video-section {
+        width: 45%;
+        height: auto;
+        min-height: 650px;
+    }
+
+    .register-section {
+        width: 55%;
+        min-height: 650px;
+
+        padding: 15px;
+    }
+
+    .video-content {
+        left: 9%;
+        width: 78%;
+    }
+
+    .video-content h1 {
+        font-size: 36px;
+    }
+
+    .video-content p {
+        font-size: 11px;
+    }
+
+    .reviews-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .nav-bar {
+        height: 60px;
+
+        padding: 0 12px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .logo span {
+        font-size: 20px;
+    }
+
+    .nav-bar ul {
+        display: none;
+    }
+
+    .theme-btn {
+        width: 34px;
+        height: 34px;
+
+        font-size: 16px;
+    }
+
+    .login {
+        height: 34px;
+
+        padding: 0 10px;
+
+        font-size: 10px;
+    }
+
+    .login-icon {
+        font-size: 13px;
+    }
+
+
+    /* Main */
+
+    .register-main {
+        padding-top: 60px;
+
+        display: flex;
+
+        flex-direction: column;
+    }
+
+
+    /* Video */
+
+    .register-video-section {
+        width: 100%;
+
+        height: 300px;
+
+        min-height: 300px;
+
+        border-radius: 0;
+    }
+
+    .video-content {
+        left: 8%;
+
+        width: 80%;
+    }
+
+    .video-logo {
+        font-size: 19px;
+
+        margin-bottom: 10px;
+    }
+
+    .video-content h1 {
+        font-size: 34px;
+
+        line-height: 1.08;
+
+        margin-bottom: 12px;
+    }
+
+    .video-content p {
+        font-size: 10px;
+
+        max-width: 280px;
+    }
+
+
+    /* Register */
+
+    .register-section {
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 20px 14px 30px;
+    }
+
+    .register-card {
+        max-width: 520px;
+
+        padding: 25px 22px;
+
+        border-radius: 12px;
+    }
+
+    .register-card h2 {
+        font-size: 27px;
+    }
+
+    .register-subtitle {
+        font-size: 12px;
+
+        margin-bottom: 14px;
+    }
+
+    .register-card form label {
+        font-size: 13px;
+
+        margin-top: 9px;
+    }
+
+    .register-input-box {
+        height: 42px;
+
+        border-radius: 5px;
+    }
+
+    .register-input-box input,
+    .register-input-box select {
+        font-size: 13px;
+    }
+
+    .register-input-box input::placeholder {
+        font-size: 13px;
+    }
+
+    .register-icon {
+        font-size: 14px;
+    }
+
+    .password-eye {
+        font-size: 14px;
+    }
+
+    .terms-box {
+        margin-top: 10px;
+    }
+
+    .register-card form .terms-box label {
+        font-size: 11px;
+    }
+
+    .register-btn {
+        height: 43px;
+
+        font-size: 14px;
+    }
+
+    .login-text {
+        font-size: 12px;
+    }
+
+
+    /* Reviews */
+
+    .reviews-section {
+        padding: 45px 15px;
+    }
+
+    .reviews-heading {
+        margin-bottom: 25px;
+    }
+
+    .reviews-heading h2 {
+        font-size: 25px;
+    }
+
+    .reviews-heading p {
+        font-size: 10px;
+    }
+
+    .reviews-container {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .review-card {
+        min-height: 170px;
+
+        padding: 18px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 450px) {
+
+    .nav-bar {
+        padding: 0 9px;
+    }
+
+    .logo {
+        gap: 4px;
+    }
+
+    .logo img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .logo span {
+        font-size: 18px;
+    }
+
+    .buttons {
+        gap: 5px;
+    }
+
+    .theme-btn {
+        width: 31px;
+        height: 31px;
+
+        font-size: 14px;
+    }
+
+    .login {
+        height: 31px;
+
+        padding: 0 8px;
+
+        font-size: 9px;
+    }
+
+    .login-icon {
+        font-size: 11px;
+    }
+
+
+    /* Video */
+
+    .register-video-section {
+        height: 250px;
+
+        min-height: 250px;
+    }
+
+    .video-content {
+        left: 7%;
+
+        width: 85%;
+    }
+
+    .video-logo {
+        font-size: 17px;
+
+        margin-bottom: 8px;
+    }
+
+    .video-content h1 {
+        font-size: 29px;
+
+        margin-bottom: 10px;
+    }
+
+    .video-content p {
+        font-size: 9px;
+
+        line-height: 1.5;
+    }
+
+
+    /* Card */
+
+    .register-section {
+        padding: 15px 10px 25px;
+    }
+
+    .register-card {
+        padding: 23px 17px;
+
+        border-radius: 10px;
+    }
+
+    .name-row {
+        flex-direction: column;
+
+        gap: 0;
+    }
+
+    .name-row .field {
+        width: 100%;
+    }
+
+    .register-card h2 {
+        font-size: 2px;
+    }
+
+    .register-input-box {
+        height: 38px;
+    }
+
+    .register-btn {
+        height: 38px;
+    }
+
+
+    /* Reviews */
+
+    .reviews-section {
+        padding: 40px 12px;
+    }
+
+    .reviews-heading h2 {
+        font-size: 22px;
+    }
+
+    .review-card {
+        padding: 17px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONE
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    .logo h2 {
+        font-size: 13px;
+    }
+
+    .logo span {
+        font-size: 16px;
+    }
+
+    .logo img {
+        width: 31px;
+        height: 31px;
+    }
+
+    .login {
+        padding: 0 6px;
+
+        font-size: 8px;
+    }
+
+    .theme-btn {
+        width: 29px;
+        height: 29px;
+    }
+
+    .video-content h1 {
+        font-size: 26px;
+    }
+
+    .video-content p {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark-theme {
+    background: #081525;
+
+    color: #ffffff;
+}
+
+
+/* Navbar */
+
+.dark-theme .nav-bar {
+    background: #0b1f3a;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dark-theme .logo h2 {
+    color: #ffffff;
+}
+
+.dark-theme .nav-bar ul li a {
+    color: #ffffff;
+}
+
+.dark-theme .nav-bar ul li a:hover {
+    color: #42b5f5;
+}
+
+.dark-theme .theme-btn {
+    background: #172d48;
+
+    color: #ffffff;
+
+    border-color: #38506d;
+}
+
+.dark-theme .login {
+    background: #ffffff;
+
+    color: #0b1f3a;
+}
+
+
+/* Main */
+
+.dark-theme .register-main {
+    background: #0f172a;
+}
+
+.dark-theme .register-section {
+    background: #0f172a;
+}
+
+
+/* Card */
+
+.dark-theme .register-card {
+    background: #1b293b;
+
+    border-color: #2f4054;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.40);
+}
+
+.dark-theme .register-card h2 {
+    color: #ffffff;
+}
+
+.dark-theme .register-subtitle {
+    color: #94a3b8;
+}
+
+.dark-theme .register-card form label {
+    color: #dbe7ef;
+}
+
+
+/* Inputs */
+
+.dark-theme .register-input-box {
+    background: #162336;
+
+    border-color: #3a4d62;
+}
+
+.dark-theme .register-input-box input,
+.dark-theme .register-input-box select {
+    color: #ffffff;
+}
+
+.dark-theme .register-input-box input::placeholder {
+    color: #8192a3;
+}
+
+.dark-theme .register-input-box select {
+    color: #cbd5e1;
+}
+
+.dark-theme .register-input-box select option {
+    background: #1b293b;
+
+    color: #ffffff;
+}
+
+.dark-theme .register-icon {
+    color: #12a6dc;
+}
+
+.dark-theme .password-eye {
+    color: #94a3b8;
+}
+
+
+/* Terms */
+
+.dark-theme .register-card form .terms-box label {
+    color: #94a3b8;
+}
+
+
+/* Reviews */
+
+.dark-theme .reviews-section {
+    background: #0f172a;
+}
+
+.dark-theme .reviews-heading h2 {
+    color: #ffffff;
+}
+
+.dark-theme .reviews-heading p {
+    color: #94a3b8;
+}
+
+.dark-theme .review-card {
+    background: #182536;
+
+    border-color: #2c3c50;
+}
+
+.dark-theme .review-message {
+    color: #b6c3cf;
+}
+
+.dark-theme .review-user {
+    border-color: #2b3b4d;
+}
+
+.dark-theme .review-user h4 {
+    color: #ffffff;
+}
+
+.dark-theme .review-user span {
+    color: #8495a5;
+}
+

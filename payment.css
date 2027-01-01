@@ -1,0 +1,902 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --nc-bg: #080612;
+    --nc-card: rgba(17, 14, 32, 0.88);
+    --nc-card-2: rgba(25, 20, 45, 0.92);
+    --nc-border: rgba(139, 92, 246, 0.22);
+    --nc-purple: #8b5cf6;
+    --nc-cyan: #00c2ff;
+    --nc-pink: #ec4899;
+    --nc-green: #22c55e;
+    --nc-text: #f8fafc;
+    --nc-muted: #9ca3af;
+    --nc-input: rgba(255, 255, 255, 0.045);
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Inter", sans-serif;
+    background: var(--nc-bg);
+    color: var(--nc-text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================================
+BACKGROUND
+========================================================= */
+
+.nc-pay-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.nc-pay-background span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.18;
+}
+
+.nc-pay-background span:nth-child(1) {
+    width: 420px;
+    height: 420px;
+    background: var(--nc-purple);
+    top: -180px;
+    left: -100px;
+}
+
+.nc-pay-background span:nth-child(2) {
+    width: 350px;
+    height: 350px;
+    background: var(--nc-cyan);
+    right: -100px;
+    top: 35%;
+}
+
+.nc-pay-background span:nth-child(3) {
+    width: 400px;
+    height: 400px;
+    background: var(--nc-pink);
+    bottom: -250px;
+    left: 35%;
+}
+
+/* =========================================================
+NAVBAR
+========================================================= */
+
+.nc-pay-navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    border-bottom: 1px solid var(--nc-border);
+    background: rgba(8, 6, 18, 0.78);
+    backdrop-filter: blur(20px);
+}
+
+.nc-pay-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.nc-pay-logo>span>span {
+    color: var(--nc-purple);
+}
+
+.nc-pay-logo-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg,
+            var(--nc-purple),
+            var(--nc-cyan));
+    color: white;
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.3);
+}
+
+.nc-pay-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nc-pay-back,
+.nc-pay-theme {
+    border: 1px solid var(--nc-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--nc-text);
+}
+
+.nc-pay-back {
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nc-pay-back:hover {
+    border-color: var(--nc-purple);
+}
+
+.nc-pay-theme {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* =========================================================
+PAGE HEADING
+========================================================= */
+
+.nc-payment-page {
+    width: min(1200px, 92%);
+    margin: auto;
+    padding: 65px 0 80px;
+}
+
+.nc-payment-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.nc-payment-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 50px;
+    background: rgba(139, 92, 246, 0.08);
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.nc-payment-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--nc-green);
+    box-shadow: 0 0 10px var(--nc-green);
+}
+
+.nc-payment-heading h1 {
+    margin-top: 20px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1;
+}
+
+.nc-payment-heading h1 strong {
+    color: var(--nc-purple);
+}
+
+.nc-payment-heading p {
+    margin-top: 18px;
+    color: var(--nc-muted);
+    line-height: 1.7;
+}
+
+/* =========================================================
+LAYOUT
+========================================================= */
+
+.nc-payment-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* =========================================================
+SUMMARY
+========================================================= */
+
+.nc-payment-summary,
+.nc-payment-panel {
+    background: var(--nc-card);
+    border: 1px solid var(--nc-border);
+    border-radius: 22px;
+    backdrop-filter: blur(20px);
+}
+
+.nc-payment-summary {
+    padding: 25px;
+    position: sticky;
+    top: 25px;
+}
+
+.nc-summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--nc-border);
+}
+
+.nc-summary-top span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #a78bfa;
+}
+
+.nc-summary-top i {
+    color: var(--nc-purple);
+    font-size: 20px;
+}
+
+.nc-summary-computer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 0;
+}
+
+.nc-computer-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--nc-purple);
+    font-size: 21px;
+}
+
+.nc-summary-computer small,
+.nc-summary-computer strong {
+    display: block;
+}
+
+.nc-summary-computer small {
+    color: var(--nc-muted);
+    font-size: 11px;
+}
+
+.nc-summary-computer strong {
+    margin-top: 4px;
+    font-size: 18px;
+}
+
+.nc-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nc-summary-row span {
+    color: var(--nc-muted);
+    font-size: 12px;
+}
+
+.nc-summary-row strong {
+    font-size: 12px;
+    text-align: right;
+}
+
+.nc-summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.15),
+            rgba(0, 194, 255, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.nc-summary-total span {
+    color: var(--nc-muted);
+    font-size: 12px;
+}
+
+.nc-summary-total strong {
+    font-size: 25px;
+    color: #c4b5fd;
+}
+
+.nc-payment-secure {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 13px;
+    background: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.12);
+}
+
+.nc-payment-secure>i {
+    color: var(--nc-green);
+    margin-top: 2px;
+}
+
+.nc-payment-secure strong,
+.nc-payment-secure span {
+    display: block;
+}
+
+.nc-payment-secure strong {
+    font-size: 12px;
+}
+
+.nc-payment-secure span {
+    margin-top: 4px;
+    color: var(--nc-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+PAYMENT PANEL
+========================================================= */
+
+.nc-payment-panel {
+    padding: 30px;
+}
+
+.nc-panel-heading span {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.nc-panel-heading h2 {
+    margin-top: 7px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 31px;
+}
+
+/* =========================================================
+METHODS
+========================================================= */
+
+.nc-method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.nc-method input {
+    display: none;
+}
+
+.nc-method-card {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--nc-border);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.025);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.nc-method-card:hover {
+    border-color: rgba(139, 92, 246, 0.55);
+    transform: translateY(-2px);
+}
+
+.nc-method input:checked+.nc-method-card {
+    border-color: var(--nc-purple);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.08);
+}
+
+.nc-method-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #c4b5fd;
+}
+
+.nc-method-icon.upi {
+    color: var(--nc-cyan);
+    background: rgba(0, 194, 255, 0.1);
+}
+
+.nc-method-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.nc-method-text strong,
+.nc-method-text small {
+    display: block;
+}
+
+.nc-method-text strong {
+    font-size: 13px;
+}
+
+.nc-method-text small {
+    margin-top: 4px;
+    color: var(--nc-muted);
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.nc-method-check {
+    opacity: 0;
+    color: var(--nc-purple);
+    transition: 0.2s ease;
+}
+
+.nc-method input:checked * .nc-method-card .nc-method-check {
+    opacity: 1;
+}
+
+/* =========================================================
+DETAILS
+========================================================= */
+
+.nc-payment-details {
+    margin-top: 18px;
+    min-height: 145px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nc-border);
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.nc-detail-placeholder {
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--nc-muted);
+}
+
+.nc-detail-placeholder i {
+    font-size: 24px;
+    color: var(--nc-purple);
+    margin-bottom: 9px;
+}
+
+.nc-detail-placeholder strong {
+    font-size: 13px;
+    color: var(--nc-text);
+}
+
+.nc-detail-placeholder span {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.nc-input-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.nc-input-heading i {
+    color: var(--nc-purple);
+}
+
+.nc-payment-input {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.nc-payment-input>span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--nc-muted);
+}
+
+.nc-payment-input input,
+.nc-payment-input select {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid var(--nc-border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--nc-input);
+    color: var(--nc-text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.nc-payment-input input:focus,
+.nc-payment-input select:focus {
+    border-color: var(--nc-purple);
+}
+
+.nc-payment-input select option {
+    background: #151126;
+    color: white;
+}
+
+.nc-two-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.nc-small-note {
+    color: var(--nc-muted);
+    font-size: 10px;
+}
+
+.nc-later-box {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.07);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.nc-later-box>i {
+    margin-top: 3px;
+    color: var(--nc-purple);
+    font-size: 20px;
+}
+
+.nc-later-box strong {
+    font-size: 13px;
+}
+
+.nc-later-box p {
+    margin-top: 5px;
+    color: var(--nc-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+PAY BUTTON
+========================================================= */
+
+.nc-pay-button {
+    width: 100%;
+    height: 54px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg,
+            var(--nc-purple),
+            #6d28d9);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow:
+        0 10px 30px rgba(139, 92, 246, 0.22);
+    transition: 0.25s ease;
+}
+
+.nc-pay-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 15px 35px rgba(139, 92, 246, 0.3);
+}
+
+.nc-pay-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nc-demo-note {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: var(--nc-muted);
+    text-align: center;
+    font-size: 10px;
+}
+
+.nc-demo-note i {
+    color: var(--nc-cyan);
+}
+
+/* =========================================================
+SUCCESS PAGE
+========================================================= */
+
+.nc-success-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+}
+
+.nc-success-card {
+    width: min(620px, 100%);
+    padding: 45px;
+    text-align: center;
+    border: 1px solid var(--nc-border);
+    border-radius: 25px;
+    background: var(--nc-card);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.nc-success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: var(--nc-green);
+    font-size: 30px;
+    box-shadow:
+        0 0 35px rgba(34, 197, 94, 0.15);
+}
+
+.nc-success-label {
+    color: var(--nc-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.nc-success-card h1 {
+    margin-top: 10px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 42px;
+}
+
+.nc-success-card>p {
+    margin: 12px auto 25px;
+    max-width: 470px;
+    color: var(--nc-muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.nc-success-details {
+    overflow: hidden;
+    border: 1px solid var(--nc-border);
+    border-radius: 15px;
+    text-align: left;
+}
+
+.nc-success-details>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nc-success-details span {
+    color: var(--nc-muted);
+    font-size: 11px;
+}
+
+.nc-success-details strong {
+    font-size: 11px;
+    text-align: right;
+}
+
+.nc-success-details .paid {
+    color: var(--nc-green);
+}
+
+.nc-success-details .pending {
+    color: #f59e0b;
+}
+
+.nc-success-details .nc-success-amount {
+    background: rgba(139, 92, 246, 0.08);
+    border-bottom: 0;
+}
+
+.nc-success-details .nc-success-amount strong {
+    color: #c4b5fd;
+    font-size: 20px;
+}
+
+.nc-success-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.nc-primary-success,
+.nc-secondary-success {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nc-primary-success {
+    background: var(--nc-purple);
+    color: white;
+}
+
+.nc-secondary-success {
+    border: 1px solid var(--nc-border);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* =========================================================
+LIGHT MODE
+========================================================= */
+
+body.light-mode {
+    --nc-bg: #f5f7fb;
+    --nc-card: rgba(255, 255, 255, 0.94);
+    --nc-card-2: white;
+    --nc-border: rgba(99, 70, 170, 0.18);
+    --nc-text: #111827;
+    --nc-muted: #667085;
+    --nc-input: rgba(15, 23, 42, 0.035);
+}
+
+body.light-mode .nc-pay-navbar {
+    background: rgba(255, 255, 255, 0.82);
+}
+
+body.light-mode .nc-method-card {
+    background: rgba(15, 23, 42, 0.02);
+}
+
+body.light-mode .nc-payment-details {
+    background: rgba(15, 23, 42, 0.025);
+}
+
+body.light-mode .nc-payment-input select option {
+    background: white;
+    color: #111827;
+}
+
+body.light-mode .nc-method-text small,
+body.light-mode .nc-summary-row span {
+    color: #667085;
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+
+    .nc-payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nc-payment-summary {
+        position: static;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .nc-pay-navbar {
+        padding: 0 4%;
+    }
+
+    .nc-pay-back {
+        padding: 9px 11px;
+        font-size: 0;
+    }
+
+    .nc-pay-back i {
+        font-size: 14px;
+    }
+
+    .nc-payment-page {
+        width: 94%;
+        padding-top: 40px;
+    }
+
+    .nc-payment-heading h1 {
+        font-size: 42px;
+    }
+
+    .nc-payment-panel {
+        padding: 20px;
+    }
+
+    .nc-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nc-two-inputs,
+    .nc-success-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .nc-success-card {
+        padding: 30px 20px;
+    }
+
+    .nc-success-card h1 {
+        font-size: 35px;
+    }
+
+}
+
+@media (max-width: 430px) {
+
+
+    .nc-pay-logo {
+        font-size: 22px;
+    }
+
+    .nc-pay-logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nc-pay-theme {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nc-payment-heading h1 {
+        font-size: 36px;
+    }
+
+    .nc-payment-summary {
+        padding: 20px;
+    }
+
+}

@@ -1,0 +1,778 @@
+
+/* =========================================================
+   NEOCYBER ADMIN LOGIN
+   Theme: Deep Navy + Electric Blue + Cyan
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: #eaf6ff;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 174, 255, 0.12), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(0, 102, 255, 0.10), transparent 30%),
+        linear-gradient(135deg, #07111f, #0b1727 45%, #050b14);
+
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+
+/* ================= TOP HEADER ================= */
+
+.admin-header {
+    height: 82px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 55px;
+
+    background: rgba(7, 17, 31, 0.94);
+
+    border-bottom: 1px solid rgba(0, 174, 255, 0.22);
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.35),
+        0 1px 0 rgba(0, 174, 255, 0.08);
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* ================= BRAND ================= */
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-brand-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(145deg, #0b9eea, #1464ff);
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 0 20px rgba(0, 174, 255, 0.25);
+}
+
+.admin-brand h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.admin-brand span {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    color: #55cfff;
+}
+
+
+/* ================= SECURE BADGE ================= */
+
+.secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    background: rgba(0, 174, 255, 0.07);
+
+    border: 1px solid rgba(0, 174, 255, 0.20);
+
+    color: #8fdcff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.secure-badge i {
+    color: #27d7ff;
+}
+
+
+/* ================= MAIN ================= */
+
+.admin-main {
+    flex: 1;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 35px 20px 45px;
+
+    position: relative;
+}
+
+
+/* ================= SECURITY ICON ================= */
+
+.security-wrapper {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: -28px;
+}
+
+.security-ring {
+    width: 76px;
+    height: 76px;
+
+    padding: 6px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg, #00c6ff, #1261ff);
+
+    box-shadow:
+        0 0 0 6px rgba(0, 174, 255, 0.08),
+        0 0 35px rgba(0, 174, 255, 0.28);
+}
+
+.security-icon {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #0b1727;
+
+    color: #42d8ff;
+
+    font-size: 28px;
+
+    border: 1px solid rgba(0, 174, 255, 0.25);
+}
+
+
+/* ================= LOGIN CONSOLE ================= */
+
+.login-console {
+    width: 100%;
+    max-width: 620px;
+
+    padding: 42px 45px 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 32, 51, 0.98),
+            rgba(7, 17, 31, 0.98)
+        );
+
+    border: 1px solid rgba(0, 174, 255, 0.22);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(0, 128, 255, 0.08);
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* top glowing line */
+
+.login-console::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8%;
+
+    width: 84%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00c6ff,
+        #2979ff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 15px #00aaff;
+}
+
+
+/* ================= CONSOLE TOP ================= */
+
+.console-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 20px;
+}
+
+.console-label {
+    font-family: 'Rajdhani', sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    color: #28cfff;
+}
+
+.console-top h1 {
+    margin-top: 7px;
+
+    font-family: 'Rajdhani', sans-serif;
+
+    font-size: 30px;
+    line-height: 1.15;
+
+    color: #ffffff;
+
+    font-weight: 700;
+}
+
+.console-top h1 span {
+    color: #35d2ff;
+
+    text-shadow:
+        0 0 18px rgba(0, 198, 255, 0.28);
+}
+
+
+/* ================= SYSTEM ONLINE ================= */
+
+.console-status {
+    white-space: nowrap;
+
+    padding: 7px 11px;
+
+    border-radius: 6px;
+
+    background: rgba(0, 220, 150, 0.06);
+
+    border: 1px solid rgba(0, 220, 150, 0.16);
+
+    color: #65e9bd;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 6px;
+
+    border-radius: 50%;
+
+    background: #29e5a1;
+
+    box-shadow:
+        0 0 10px rgba(41, 229, 161, 0.8);
+}
+
+
+/* ================= CONSOLE LINE ================= */
+
+.console-line {
+    width: 100%;
+    height: 1px;
+
+    margin: 22px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 198, 255, 0.35),
+            rgba(0, 198, 255, 0.04),
+            transparent
+        );
+}
+
+
+/* ================= DESCRIPTION ================= */
+
+.login-description {
+    color: #8da4b9;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+    max-width: 510px;
+}
+
+
+/* ================= ERROR ================= */
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    background: rgba(255, 65, 80, 0.08);
+
+    border: 1px solid rgba(255, 65, 80, 0.25);
+
+    color: #ff7d87;
+
+    font-size: 12px;
+}
+
+.error-message i {
+    color: #ff5965;
+}
+
+
+/* ================= INPUT GROUP ================= */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #7f9ab2;
+
+    font-family: 'Rajdhani', sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+}
+
+
+/* ================= INPUT BOX ================= */
+
+.input-box {
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+
+    border-radius: 9px;
+
+    background: #091421;
+
+    border: 1px solid #1c354c;
+
+    transition: all 0.25s ease;
+}
+
+.input-box:hover {
+    border-color: rgba(0, 174, 255, 0.45);
+}
+
+.input-box:focus-within {
+    border-color: #00bfff;
+
+    background: #0b1928;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 191, 255, 0.08),
+        0 0 20px rgba(0, 174, 255, 0.08);
+}
+
+.input-box > i {
+    width: 48px;
+
+    text-align: center;
+
+    color: #38cfff;
+
+    font-size: 15px;
+}
+
+
+/* ================= INPUT ================= */
+
+.input-box input {
+    flex: 1;
+
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 14px;
+}
+
+.input-box input::placeholder {
+    color: #536b80;
+}
+
+
+/* ================= PASSWORD TOGGLE ================= */
+
+.password-toggle {
+    width: 48px;
+    height: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: #638198;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.password-toggle:hover {
+    color: #32d2ff;
+}
+
+
+/* ================= LOGIN BUTTON ================= */
+
+.admin-login-btn {
+    width: 100%;
+    height: 56px;
+
+    margin-top: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            110deg,
+            #078fd3,
+            #1267ff
+        );
+
+    color: #ffffff;
+
+    font-family: 'Rajdhani', sans-serif;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 108, 255, 0.22);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.admin-login-btn:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 14px 32px rgba(0, 108, 255, 0.35);
+}
+
+.admin-login-btn:active {
+    transform: translateY(0);
+}
+
+.admin-login-btn i {
+    transition: transform 0.25s ease;
+}
+
+.admin-login-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* ================= SECURITY MESSAGE ================= */
+
+.security-message {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(120, 160, 190, 0.10);
+}
+
+.security-message > i {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: rgba(0, 174, 255, 0.08);
+
+    color: #35cfff;
+
+    font-size: 15px;
+}
+
+.security-message strong {
+    display: block;
+
+    color: #cce7f5;
+
+    font-size: 12px;
+}
+
+.security-message p {
+    margin-top: 3px;
+
+    color: #657f95;
+
+    font-size: 10px;
+}
+
+
+/* ================= FOOTER STATUS ================= */
+
+.system-status {
+    min-height: 55px;
+
+    width: 100%;
+
+    padding: 0 45px;
+
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    background: rgba(4, 10, 18, 0.95);
+
+    border-top: 1px solid rgba(0, 174, 255, 0.12);
+
+    color: #62798d;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-item i {
+    color: #2dbfff;
+}
+
+.status-item strong {
+    color: #4ce5b0;
+
+    font-size: 9px;
+}
+
+.status-light {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #29e5a1;
+
+    box-shadow:
+        0 0 9px rgba(41, 229, 161, 0.8);
+}
+
+.copyright {
+    margin-left: auto;
+
+    color: #405668;
+
+    font-size: 9px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 700px) {
+
+    .admin-header {
+        height: auto;
+        min-height: 75px;
+
+        padding: 15px 20px;
+    }
+
+    .admin-brand h2 {
+        font-size: 21px;
+    }
+
+    .secure-badge {
+        padding: 8px 10px;
+    }
+
+    .secure-badge span {
+        display: none;
+    }
+
+    .admin-main {
+        padding: 30px 15px 35px;
+    }
+
+    .login-console {
+        padding: 40px 25px 30px;
+    }
+
+    .console-top {
+        flex-direction: column;
+    }
+
+    .console-top h1 {
+        font-size: 27px;
+    }
+
+    .console-status {
+        align-self: flex-start;
+    }
+
+    .system-status {
+        padding: 15px 20px;
+
+        flex-wrap: wrap;
+
+        gap: 12px 20px;
+    }
+
+    .copyright {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 450px) {
+
+    .admin-brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .admin-brand h2 {
+        font-size: 19px;
+    }
+
+    .login-console {
+        padding: 38px 18px 25px;
+        border-radius: 14px;
+    }
+
+    .console-top h1 {
+        font-size: 24px;
+    }
+
+    .security-ring {
+        width: 68px;
+        height: 68px;
+    }
+
+    .security-icon {
+        font-size: 24px;
+    }
+
+    .input-box {
+        height: 52px;
+    }
+
+    .admin-login-btn {
+        height: 54px;
+        font-size: 13px;
+    }
+}
+
